@@ -2,8 +2,8 @@ _core:
   default_config_hash: ijfbzDTN4CbE7Sr-6ubWzy_t1vH4OtU1doNCLssVz-4
 langcode: en
 uuid: aadad8eb-ec60-49c2-a566-6a5ec9e66b57
-name: 'Drush Site-Install'
-mail: admin@example.com
+name: 'Eventra'
+mail: admin@eventra.com
 slogan: ''
 page:
   403: ''

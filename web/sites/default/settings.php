@@ -288,7 +288,7 @@ $databases = [];
  *   $settings['hash_salt'] = file_get_contents('/home/example/salt.txt');
  * @endcode
  */
-$settings['hash_salt'] = '';
+$settings['hash_salt'] = getenv('DRUPAL_HASH_SALT') ?: '';
 
 /**
  * Deployment identifier.
@@ -875,25 +875,82 @@ $settings['migrate_node_migrate_type_classic'] = FALSE;
 # $settings['migrate_file_public_path'] = '';
 # $settings['migrate_file_private_path'] = '';
 
-// Automatically generated include for settings managed by ddev.
-if (getenv('IS_DDEV_PROJECT') == 'true' && file_exists(__DIR__ . '/settings.ddev.php')) {
-  include __DIR__ . '/settings.ddev.php';
+/**
+ * Eventra environment-specific bootstrap.
+ *
+ * This keeps one shared settings.php while allowing deployment-specific files
+ * and environment variables to provide secrets and host-level details.
+ */
+$settings['config_sync_directory'] = '../config/sync';
+$on_production = FALSE;
+
+// Custom environment include (optional).
+if (file_exists($app_root . '/' . $site_path . '/settings.eventra.php') && getenv('ENV')) {
+  include $app_root . '/' . $site_path . '/settings.eventra.php';
+  $on_production = getenv('ENV') === 'prod';
+}
+// Platform.sh style include (optional).
+elseif (file_exists($app_root . '/' . $site_path . '/settings.platformsh.php') && isset($_ENV['PLATFORM_APP_DIR'])) {
+  include $app_root . '/' . $site_path . '/settings.platformsh.php';
+  if (isset($platformsh) && method_exists($platformsh, 'onProduction')) {
+    $on_production = $platformsh->onProduction();
+  }
+}
+// Acquia style include (optional).
+elseif (isset($_ENV['AH_SITE_ENVIRONMENT']) && isset($_ENV['AH_SITE_GROUP'])) {
+  $on_production = $_ENV['AH_SITE_ENVIRONMENT'] === 'prod';
+  require '/var/www/site-php/' . $_ENV['AH_SITE_GROUP'] . '/' . $_ENV['AH_SITE_GROUP'] . '-settings.inc';
+}
+// Lando environment (optional).
+elseif (getenv('LANDO') === 'ON' && getenv('LANDO_INFO')) {
+  $on_production = FALSE;
+  $lando_info = json_decode(getenv('LANDO_INFO'), TRUE);
+  if (is_array($lando_info) && isset($lando_info['database']['creds'], $lando_info['database']['internal_connection'])) {
+    $databases['default']['default'] = [
+      'database' => $lando_info['database']['creds']['database'],
+      'username' => $lando_info['database']['creds']['user'],
+      'password' => $lando_info['database']['creds']['password'],
+      'prefix' => '',
+      'host' => $lando_info['database']['internal_connection']['host'],
+      'namespace' => 'Drupal\\mysql\\Driver\\Database\\mysql',
+      'port' => $lando_info['database']['internal_connection']['port'],
+      'driver' => 'mysql',
+      'autoload' => 'core/modules/mysql/src/Driver/Database/mysql/',
+    ];
+  }
+
+  // Include local overrides as needed.
+  if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
+    include $app_root . '/' . $site_path . '/settings.local.php';
+  }
+}
+// Other production environments (ie. OVH, On premises ... etc).
+elseif (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
+  include $app_root . '/' . $site_path . '/settings.local.php';
 }
 
-/**
- * Load local development override configuration, if available.
- *
- * Create a settings.local.php file to override variables on secondary (staging,
- * development, etc.) installations of this site.
- *
- * Typical uses of settings.local.php include:
- * - Disabling caching.
- * - Disabling JavaScript/CSS compression.
- * - Rerouting outgoing emails.
- *
- * Keep this code block at the end of this file to take full effect.
- */
-#
-# if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
-#   include $app_root . '/' . $site_path . '/settings.local.php';
-# }
+if ($on_production) {
+  // Keep production errors hidden from end users.
+  $config['system.logging']['error_level'] = 'hide';
+}
+else {
+  // Verbose helps while developing and troubleshooting in non-prod.
+  $config['system.logging']['error_level'] = 'verbose';
+}
+
+$is_local_dev = getenv('IS_DDEV_PROJECT') === 'true' || in_array(getenv('ENV'), ['dev', 'test', 'local'], true);
+if ($is_local_dev && is_readable(__DIR__ . '/development.local.services.yml')) {
+  $settings['container_yamls'][] = __DIR__ . '/development.local.services.yml';
+}
+
+// Automatically generated include for settings managed by DDEV.
+$ddev_settings = __DIR__ . '/settings.ddev.php';
+if (getenv('IS_DDEV_PROJECT') === 'true' && is_readable($ddev_settings)) {
+  require $ddev_settings;
+}
+
+// Include legacy migration database settings in DDEV when present.
+$legacy_settings = __DIR__ . '/settings.legacy.php';
+if (getenv('IS_DDEV_PROJECT') === 'true' && is_readable($legacy_settings)) {
+  require $legacy_settings;
+}

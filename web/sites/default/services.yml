@@ -1,0 +1,24 @@
+# Eventra production-ready service overrides.
+#
+# Keep this file focused on intentional overrides only.
+# Local debugging options belong in development.local.services.yml.
+parameters:
+  # Keep default behavior until user administration policy is finalized.
+  security.enable_super_user: true
+
+  # Session defaults suitable for web + API usage.
+  session.storage.options:
+    cookie_lifetime: 0
+    cookie_samesite: Lax
+
+  # API/frontend CORS policy (disabled by default for safety).
+  # Enable and set explicit frontend origins before go-live.
+  cors.config:
+    enabled: false
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-CSRF-Token']
+    allowedMethods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS']
+    allowedOrigins: []
+    allowedOriginsPatterns: []
+    exposedHeaders: false
+    maxAge: 600
+    supportsCredentials: true

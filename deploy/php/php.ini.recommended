@@ -1,0 +1,26 @@
+; Eventra recommended PHP runtime overrides (production/staging).
+; Adjust values with DevOps based on traffic and server memory.
+
+assert.active = Off
+display_errors = Off
+display_startup_errors = Off
+max_execution_time = 200
+session.use_strict_mode = On
+
+; OPCache tuning.
+opcache.memory_consumption = 128
+opcache.interned_strings_buffer = 8
+opcache.max_accelerated_files = 4000
+opcache.revalidate_freq = 60
+opcache.enable_cli = 1
+
+; Path cache tuning.
+realpath_cache_ttl = 3600
+
+; Keep session GC enabled unless infrastructure handles cleanup separately.
+; (0 disables PHP session garbage collection.)
+session.gc_probability = 1
+
+; Notes for PHP 8.3:
+; - zend.detect_unicode is obsolete and should not be set.
+; - opcache.fast_shutdown is obsolete and should not be set.
