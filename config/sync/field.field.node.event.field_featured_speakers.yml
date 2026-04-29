@@ -1,0 +1,29 @@
+uuid: 3a0e0991-89de-4d58-81fe-7c48c61d6875
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_speakers
+    - node.type.event
+    - node.type.speaker
+id: node.event.field_featured_speakers
+field_name: field_featured_speakers
+entity_type: node
+bundle: event
+label: 'Featured Speakers'
+description: 'This field lists the key speakers participating in the event. It highlights individuals involved in sessions, talks, or presentations, along with their roles and professional details.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      speaker: speaker
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

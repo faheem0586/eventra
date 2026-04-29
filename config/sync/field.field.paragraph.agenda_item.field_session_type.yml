@@ -1,0 +1,19 @@
+uuid: 226632c7-f164-4ee5-a89a-f65489448fa0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_session_type
+    - paragraphs.paragraphs_type.agenda_item
+id: paragraph.agenda_item.field_session_type
+field_name: field_session_type
+entity_type: paragraph
+bundle: agenda_item
+label: 'Session Type'
+description: 'Categorizes the agenda session based on its nature, such as keynote, workshop, technical session, or general activity.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,18 @@
+uuid: d6ca84d9-c4a3-4a88-a96a-b7715c0d6a88
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: Event
+type: event
+description: 'Use this content type to create and manage events. It includes details like event type, category, date and time, location, capacity, images, and description.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

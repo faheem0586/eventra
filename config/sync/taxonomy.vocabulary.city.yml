@@ -1,0 +1,9 @@
+uuid: 3dfec41b-14d0-46cb-b3af-fe5a372d8a12
+langcode: en
+status: true
+dependencies: {  }
+name: City
+vid: city
+description: null
+weight: 0
+new_revision: false

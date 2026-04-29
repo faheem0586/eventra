@@ -1,0 +1,21 @@
+uuid: ece9fdf3-3a9b-47ae-88cd-72fbaa0130d4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_start_time
+    - paragraphs.paragraphs_type.agenda_item
+  module:
+    - datetime
+id: paragraph.agenda_item.field_start_time
+field_name: field_start_time
+entity_type: paragraph
+bundle: agenda_item
+label: 'Start Time'
+description: 'Defines the starting time of an agenda session within the event schedule.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

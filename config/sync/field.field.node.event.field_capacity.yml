@@ -1,0 +1,23 @@
+uuid: 1372a074-1142-4206-b72c-84852adb1632
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_capacity
+    - node.type.event
+id: node.event.field_capacity
+field_name: field_capacity
+entity_type: node
+bundle: event
+label: 'Capacity Limit'
+description: 'This field defines the maximum number of attendees allowed for the event. It is used to control event registrations and prevent overbooking.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

@@ -1,0 +1,29 @@
+uuid: 5a621ce7-f943-4d03-81bf-cf6a39e787fa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_event_category
+    - node.type.event
+    - taxonomy.vocabulary.event_category
+id: node.event.field_event_category
+field_name: field_event_category
+entity_type: node
+bundle: event
+label: 'Event Category'
+description: 'The Event Category taxonomy is used to classify events based on their subject or theme, such as technology, business, education, or conferences.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      event_category: event_category
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

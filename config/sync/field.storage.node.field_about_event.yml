@@ -1,0 +1,19 @@
+uuid: 3fc1ff61-1f5e-4126-b459-2b1d4d4fe668
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_about_event
+field_name: field_about_event
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

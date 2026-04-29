@@ -1,0 +1,18 @@
+uuid: 1370b7b8-8378-4ddf-ae3d-e5efa44acea2
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.organizer
+id: node.organizer.title
+field_name: title
+entity_type: node
+bundle: organizer
+label: Hosted
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,9 @@
+uuid: 5b3d1198-504b-4af8-885b-23c8ed39f181
+langcode: en
+status: true
+dependencies: {  }
+name: Country
+vid: country
+description: 'The Country field is used to define the geographical location of an event.'
+weight: 0
+new_revision: false

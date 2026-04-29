@@ -1,0 +1,10 @@
+uuid: 6c9fde17-467b-4afd-9d63-78a565a066cc
+langcode: en
+status: true
+dependencies: {  }
+id: agenda_item
+label: 'Agenda Item'
+icon_uuid: null
+icon_default: null
+description: 'A single entry in the event agenda representing a specific session or activity, including its time, title, description, and optional speaker details.'
+behavior_plugins: {  }

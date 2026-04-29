@@ -1,0 +1,33 @@
+uuid: f379790e-f6df-4753-b856-4fd25bcf777c
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_timezone
+field_name: field_timezone
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: asia_karachi
+      label: Asia/Karachi
+    -
+      value: europe_london
+      label: Europe/London
+    -
+      value: america_new_york
+      label: America/New_York
+    -
+      value: gulp_standard_time_gst
+      label: 'Gulp Standard Time (GST)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

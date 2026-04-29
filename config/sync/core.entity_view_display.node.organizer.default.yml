@@ -1,0 +1,36 @@
+uuid: 97ca3152-7099-41cc-b6c8-4468b4c72809
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.organizer.field_email
+    - field.field.node.organizer.field_phone
+    - node.type.organizer
+  module:
+    - user
+id: node.organizer.default
+targetEntityType: node
+bundle: organizer
+mode: default
+content:
+  field_email:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_phone:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 102
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

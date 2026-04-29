@@ -1,0 +1,19 @@
+uuid: 8ed4686d-d6b4-44ce-b1ea-693af27e7003
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_designation
+    - node.type.speaker
+id: node.speaker.field_designation
+field_name: field_designation
+entity_type: node
+bundle: speaker
+label: Designation
+description: 'The professional title or role of the speaker, such as Chief AI Officer, Professor, or Director.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

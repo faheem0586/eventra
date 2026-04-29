@@ -1,0 +1,18 @@
+uuid: aa008f59-0896-4a61-823b-e4695e6877e9
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.speaker
+id: node.speaker.title
+field_name: title
+entity_type: node
+bundle: speaker
+label: 'Speaker Name'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

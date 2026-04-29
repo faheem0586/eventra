@@ -1,0 +1,9 @@
+uuid: 3fc09810-70fe-4c89-afc9-89e3194da68a
+langcode: en
+status: true
+dependencies: {  }
+name: 'Event Category'
+vid: event_category
+description: 'The Event Category taxonomy is used to classify events based on their subject or theme, such as technology, business, education.'
+weight: 0
+new_revision: false

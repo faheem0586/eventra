@@ -1,0 +1,44 @@
+uuid: e1f424af-61bb-44f6-b359-91cb3969cd7e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.organizer.field_email
+    - field.field.node.organizer.field_phone
+    - node.type.organizer
+id: node.organizer.default
+targetEntityType: node
+bundle: organizer
+mode: default
+content:
+  field_email:
+    type: email_default
+    weight: 1
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
+    third_party_settings: {  }
+  field_phone:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  path: true
+  promote: true
+  status: true
+  sticky: true
+  uid: true

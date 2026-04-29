@@ -1,0 +1,19 @@
+uuid: 955e05e7-b6c9-47ef-abbb-e5fde0b2e11f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_editor
+    - node.type.event
+id: node.event.field_editor
+field_name: field_editor
+entity_type: node
+bundle: event
+label: Editor
+description: 'This field is used to provide a detailed description of the event. It can include formatted text, headings, links, and images to explain the purpose, agenda, and key details of the event.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

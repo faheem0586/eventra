@@ -1,0 +1,9 @@
+uuid: 565c75a2-1c35-4683-a20c-c53e63f5fad6
+langcode: en
+status: true
+dependencies: {  }
+name: 'Event Type'
+vid: event_type
+description: 'The Event Type taxonomy is used to classify events based on their nature, such as internal or external'
+weight: 0
+new_revision: false

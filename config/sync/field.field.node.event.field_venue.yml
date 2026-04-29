@@ -1,0 +1,19 @@
+uuid: 9570d3b7-dd4a-479d-99a1-ad17e61a792c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_venue
+    - node.type.event
+id: node.event.field_venue
+field_name: field_venue
+entity_type: node
+bundle: event
+label: Venue
+description: 'This field specifies the exact physical location where the event will take place, such as a hall name, building, or specific venue address. It helps users identify where to attend the event.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

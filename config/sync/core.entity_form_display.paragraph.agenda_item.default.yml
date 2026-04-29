@@ -1,0 +1,48 @@
+uuid: 46902f1c-33e3-480a-9332-72a422ff3769
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.agenda_item.field_end_time
+    - field.field.paragraph.agenda_item.field_session_title
+    - field.field.paragraph.agenda_item.field_session_type
+    - field.field.paragraph.agenda_item.field_start_time
+    - paragraphs.paragraphs_type.agenda_item
+  module:
+    - datetime
+id: paragraph.agenda_item.default
+targetEntityType: paragraph
+bundle: agenda_item
+mode: default
+content:
+  field_end_time:
+    type: datetime_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_session_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_session_type:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_start_time:
+    type: datetime_default
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,23 @@
+uuid: 13b74371-52e9-4eb5-80de-45bd8f342230
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_timezone
+    - node.type.event
+  module:
+    - options
+id: node.event.field_timezone
+field_name: field_timezone
+entity_type: node
+bundle: event
+label: Timezone
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: asia_karachi
+default_value_callback: ''
+settings: {  }
+field_type: list_string

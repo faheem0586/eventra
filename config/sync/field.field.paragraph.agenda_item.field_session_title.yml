@@ -1,0 +1,19 @@
+uuid: 7392ce50-70a6-4ede-93eb-28d3e329eb2e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_session_title
+    - paragraphs.paragraphs_type.agenda_item
+id: paragraph.agenda_item.field_session_title
+field_name: field_session_title
+entity_type: paragraph
+bundle: agenda_item
+label: 'Session Title'
+description: 'The title of the agenda session, used to describe the topic or activity being conducted.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

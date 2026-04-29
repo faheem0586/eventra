@@ -1,0 +1,19 @@
+uuid: 989b66aa-592a-49f1-90af-ac493d511736
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_bio
+    - node.type.speaker
+id: node.speaker.field_bio
+field_name: field_bio
+entity_type: node
+bundle: speaker
+label: 'Bio (optional)'
+description: 'A short professional description of the speaker, including expertise, background, and achievements.(optional)'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

@@ -1,0 +1,19 @@
+uuid: bae7d011-12ae-40c0-b242-af16c4cf8304
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_end_date_time
+    - node.type.event
+id: node.event.field_end_date_time
+field_name: field_end_date_time
+entity_type: node
+bundle: event
+label: 'End Date & Time'
+description: 'Select the end date and time for the event. This determines when the event ends.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: timestamp
