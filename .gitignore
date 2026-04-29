@@ -1,0 +1,12 @@
+/drush/contrib
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+
+/web/sites/*/settings.local.php
+/web/sites/*/files/
+
+.idea
