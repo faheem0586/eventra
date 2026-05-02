@@ -7,6 +7,7 @@ namespace Drupal\be_api\Controller;
 use Drupal\Core\Access\CsrfTokenGenerator;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Session\AccountProxyInterface;
+use Drupal\user\Entity\User;
 use Drupal\user\UserAuthInterface;
 use Drupal\user\UserInterface;
 use Drupal\user\UserStorageInterface;
@@ -73,6 +74,80 @@ final class AuthController extends ControllerBase {
       // Use this token for write requests with cookie auth.
       'csrf_token' => $this->csrfToken->get('rest'),
     ]);
+  }
+
+  /**
+   * Registers a new user account.
+   */
+  public function register(Request $request): JsonResponse {
+    $payload = json_decode($request->getContent(), TRUE);
+
+    if (!is_array($payload)) {
+      return new JsonResponse([
+        'message' => 'Invalid request body. JSON expected.',
+      ], Response::HTTP_BAD_REQUEST);
+    }
+
+    $required = ['full_name', 'email', 'password', 'confirm_password'];
+    foreach ($required as $field) {
+      if (empty($payload[$field]) || !is_string($payload[$field])) {
+        return new JsonResponse([
+          'message' => sprintf('%s is required.', ucwords(str_replace('_', ' ', $field))),
+        ], Response::HTTP_BAD_REQUEST);
+      }
+    }
+
+    if ($payload['password'] !== $payload['confirm_password']) {
+      return new JsonResponse([
+        'message' => 'Password and confirm password do not match.',
+      ], Response::HTTP_BAD_REQUEST);
+    }
+
+    if (strlen($payload['password']) < 8) {
+      return new JsonResponse([
+        'message' => 'Password must be at least 8 characters long.',
+      ], Response::HTTP_BAD_REQUEST);
+    }
+
+    if (!filter_var($payload['email'], FILTER_VALIDATE_EMAIL)) {
+      return new JsonResponse([
+        'message' => 'Invalid email address.',
+      ], Response::HTTP_BAD_REQUEST);
+    }
+
+    $existing = $this->userStorage->loadByProperties(['mail' => $payload['email']]);
+    if (!empty($existing)) {
+      return new JsonResponse([
+        'message' => 'A user with that email address already exists.',
+      ], Response::HTTP_CONFLICT);
+    }
+
+    $account = User::create([
+      'name' => $payload['email'],
+      'mail' => $payload['email'],
+      'status' => 1,
+      'pass' => $payload['password'],
+      'field_full_name' => $payload['full_name'],
+      'field_phone' => $payload['phone_number'] ?? NULL,
+      'field_organization' => $payload['organization'] ?? NULL,
+    ]);
+
+    try {
+      $account->save();
+      user_login_finalize($account);
+
+      return new JsonResponse([
+        'message' => 'Account created successfully.',
+        'user' => $this->buildUserPayload($account),
+        'csrf_token' => $this->csrfToken->get('rest'),
+      ], Response::HTTP_CREATED);
+    }
+    catch (\Exception $e) {
+      return new JsonResponse([
+        'message' => 'Unable to create account.',
+        'error' => $e->getMessage(),
+      ], Response::HTTP_INTERNAL_SERVER_ERROR);
+    }
   }
 
   /**

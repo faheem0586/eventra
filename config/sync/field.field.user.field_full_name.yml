@@ -1,0 +1,18 @@
+uuid: 22222222-2222-2222-2222-222222222222
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_full_name
+id: user.user.field_full_name
+field_name: field_full_name
+entity_type: user
+bundle: user
+label: 'Full Name'
+description: 'The full name of the user.'
+required: true
+translatable: false
+default_value: { }
+default_value_callback: ''
+settings: { }
+field_type: string

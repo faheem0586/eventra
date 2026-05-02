@@ -1,0 +1,18 @@
+uuid: 44444444-4444-4444-4444-444444444444
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_phone
+id: user.user.field_phone
+field_name: field_phone
+entity_type: user
+bundle: user
+label: 'Phone Number'
+description: 'User phone number.'
+required: false
+translatable: false
+default_value: { }
+default_value_callback: ''
+settings: { }
+field_type: string

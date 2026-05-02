@@ -1,0 +1,18 @@
+uuid: 66666666-6666-6666-6666-666666666666
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_organization
+id: user.user.field_organization
+field_name: field_organization
+entity_type: user
+bundle: user
+label: 'Organization'
+description: 'User organization or company.'
+required: false
+translatable: false
+default_value: { }
+default_value_callback: ''
+settings: { }
+field_type: string

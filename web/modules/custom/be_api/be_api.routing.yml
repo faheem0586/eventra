@@ -6,6 +6,14 @@ be_api.login:
   requirements:
     _access: 'TRUE'
 
+be_api.register:
+  path: '/api/auth/register'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\AuthController::register'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+
 be_api.logout:
   path: '/api/auth/logout'
   defaults:
@@ -58,6 +66,30 @@ be_api.user_events:
   path: '/api/user/events'
   defaults:
     _controller: '\Drupal\be_api\Controller\UserEventListController::list'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+be_api.user_event_search:
+  path: '/api/user/events/search'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\UserEventListController::search'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+be_api.user_event_category_counts:
+  path: '/api/user/events/categories/counts'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\UserEventListController::categoryCounts'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+be_api.user_event_by_category:
+  path: '/api/user/events/categories/{category}'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\UserEventListController::eventsByCategory'
   methods: [GET]
   requirements:
     _access: 'TRUE'
