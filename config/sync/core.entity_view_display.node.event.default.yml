@@ -11,6 +11,7 @@ dependencies:
     - field.field.node.event.field_editor
     - field.field.node.event.field_end_date_time
     - field.field.node.event.field_event_category
+    - field.field.node.event.field_event_format
     - field.field.node.event.field_event_type
     - field.field.node.event.field_featured_speakers
     - field.field.node.event.field_media_gallery
@@ -104,6 +105,13 @@ content:
       link: true
     third_party_settings: {  }
     weight: 102
+    region: content
+  field_event_format:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 117
     region: content
   field_event_type:
     type: entity_reference_label

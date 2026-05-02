@@ -1,0 +1,26 @@
+uuid: e6f7a8b9-c0d1-e2f3-a4b5-c6d7e8f9a0b1
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_registration_status
+field_name: field_registration_status
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    - label: Pending
+      value: pending
+    - label: Approved
+      value: approved
+    - label: Rejected
+      value: rejected
+  allowed_values_function: ''
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

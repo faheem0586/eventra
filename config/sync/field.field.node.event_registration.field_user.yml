@@ -1,0 +1,30 @@
+uuid: c2d3e4f5-a6b7-c8d9-e0f1-a2b3c4d5e6f7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_user
+    - node.type.event_registration
+id: node.event_registration.field_user
+field_name: field_user
+entity_type: node
+bundle: event_registration
+label: 'Registered User'
+description: 'The user who registered for this event'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user'
+  handler_settings:
+    include_anonymous: false
+    filter:
+      type: bundle
+      bundle: {  }
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

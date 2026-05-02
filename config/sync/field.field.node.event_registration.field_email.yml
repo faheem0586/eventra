@@ -1,0 +1,19 @@
+uuid: b7c8d9e0-f1a2-b3c4-d5e6-f7a8b9c0d1e3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_email
+    - node.type.event_registration
+id: node.event_registration.field_email
+field_name: field_email
+entity_type: node
+bundle: event_registration
+label: 'Email'
+description: 'Attendee email address'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

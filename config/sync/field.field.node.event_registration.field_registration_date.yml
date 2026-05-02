@@ -1,0 +1,19 @@
+uuid: b9c0d1e2-f3a4-b5c6-d7e8-f9a0b1c2d3e4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_registration_date
+    - node.type.event_registration
+id: node.event_registration.field_registration_date
+field_name: field_registration_date
+entity_type: node
+bundle: event_registration
+label: 'Registration Date'
+description: 'Date and time when registration was created'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: created

@@ -1,0 +1,22 @@
+uuid: c8d9e0f1-a2b3-c4d5-e6f7-a8b9c0d1e2f3
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_company_name
+field_name: field_company_name
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes:
+  value:
+    - value
+persist_with_no_fields: false
+custom_storage: false

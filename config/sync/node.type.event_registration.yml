@@ -1,0 +1,17 @@
+uuid: a1b2c3d4-e5f6-7a8b-9c0d-e1f2a3b4c5d6
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: 'Event Registration'
+type: event_registration
+description: 'Registration entries for events, allowing users to register and admins to manage attendance.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

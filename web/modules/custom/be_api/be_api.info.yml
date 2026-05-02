@@ -1,0 +1,7 @@
+name: API Management
+type: module
+description: Provides authentication and dashboard/event APIs for decoupled frontends.
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:user

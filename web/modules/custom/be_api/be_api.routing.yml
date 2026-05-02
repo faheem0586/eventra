@@ -1,0 +1,111 @@
+be_api.login:
+  path: '/api/auth/login'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\AuthController::login'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+
+be_api.logout:
+  path: '/api/auth/logout'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\AuthController::logout'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+
+be_api.me:
+  path: '/api/auth/me'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\AuthController::me'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+be_api.admin_events:
+  path: '/api/admin/events'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\AdminEventController::list'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+be_api.admin_event:
+  path: '/api/admin/events/{event_id}'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\AdminEventController::detail'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+be_api.admin_dashboard:
+  path: '/api/admin/dashboard'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\AdminDashboardController::summary'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+be_api.user_dashboard:
+  path: '/api/user/dashboard'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\UserDashboardController::summary'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+be_api.user_events:
+  path: '/api/user/events'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\UserEventListController::list'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+be_api.user_event_detail:
+  path: '/api/user/events/{event_id}'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\UserEventDetailController::detail'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+be_api.event_register:
+  path: '/api/events/{event_id}/register'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\EventRegistrationController::register'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+
+be_api.admin_registrations:
+  path: '/api/admin/registrations'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\AdminEventRegistrationController::list'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+be_api.admin_registration_detail:
+  path: '/api/admin/registrations/{registration_id}'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\AdminEventRegistrationController::detail'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+be_api.admin_registration_approve:
+  path: '/api/admin/registrations/{registration_id}/approve'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\AdminEventRegistrationController::approve'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+
+be_api.admin_registration_reject:
+  path: '/api/admin/registrations/{registration_id}/reject'
+  defaults:
+    _controller: '\Drupal\be_api\Controller\AdminEventRegistrationController::reject'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'

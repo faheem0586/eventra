@@ -1,0 +1,19 @@
+uuid: f1a2b3c4-d5e6-f7a8-b9c0-d1e2f3a4b5c6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_job_title
+    - node.type.event_registration
+id: node.event_registration.field_job_title
+field_name: field_job_title
+entity_type: node
+bundle: event_registration
+label: 'Job Title'
+description: 'Attendee job title or position'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
