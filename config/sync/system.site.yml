@@ -2,8 +2,8 @@ _core:
   default_config_hash: ijfbzDTN4CbE7Sr-6ubWzy_t1vH4OtU1doNCLssVz-4
 langcode: en
 uuid: aadad8eb-ec60-49c2-a566-6a5ec9e66b57
-name: Eventra
-mail: admin@eventra.com
+name: be-event-management
+mail: admin@be-event-management.com
 slogan: ''
 page:
   403: ''

@@ -1,6 +1,6 @@
 # API Integrator Guide
 
-This guide is for developers implementing and evolving the Eventra backend APIs in Drupal 11.
+This guide is for developers implementing and evolving the be-event-management backend APIs in Drupal 11.
 
 ## 1) Current Backend State
 

@@ -876,7 +876,7 @@ $settings['migrate_node_migrate_type_classic'] = FALSE;
 # $settings['migrate_file_private_path'] = '';
 
 /**
- * Eventra environment-specific bootstrap.
+ * be-event-management environment-specific bootstrap.
  *
  * This keeps one shared settings.php while allowing deployment-specific files
  * and environment variables to provide secrets and host-level details.
@@ -885,8 +885,8 @@ $settings['config_sync_directory'] = '../config/sync';
 $on_production = FALSE;
 
 // Custom environment include (optional).
-if (file_exists($app_root . '/' . $site_path . '/settings.eventra.php') && getenv('ENV')) {
-  include $app_root . '/' . $site_path . '/settings.eventra.php';
+if (file_exists($app_root . '/' . $site_path . '/settings.be-event-management.php') && getenv('ENV')) {
+  include $app_root . '/' . $site_path . '/settings.be-event-management.php';
   $on_production = getenv('ENV') === 'prod';
 }
 // Platform.sh style include (optional).

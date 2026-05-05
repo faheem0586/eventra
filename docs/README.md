@@ -1,6 +1,6 @@
-# Eventra Handoff Documentation
+# be-event-management Handoff Documentation
 
-This folder contains role-based handoff documentation for the Eventra backend project.
+This folder contains role-based handoff documentation for the be-event-management backend project.
 
 ## Documents
 

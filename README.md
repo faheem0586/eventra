@@ -1,4 +1,4 @@
-# Eventra
+# be-event-management
 
 
 
@@ -15,14 +15,14 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin https://gitlab.com/hashed-system-team/eventra.git
+git remote add origin https://gitlab.com/hashed-system-team/be-event-management.git
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
-* [Set up project integrations](https://gitlab.com/hashed-system-team/eventra/-/settings/integrations)
+* [Set up project integrations](https://gitlab.com/hashed-system-team/be-event-management/-/settings/integrations)
 
 ## Collaborate with your team
 

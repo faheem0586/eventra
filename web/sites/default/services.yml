@@ -1,4 +1,4 @@
-# Eventra production-ready service overrides.
+# be-event-management production-ready service overrides.
 #
 # Keep this file focused on intentional overrides only.
 # Local debugging options belong in development.local.services.yml.

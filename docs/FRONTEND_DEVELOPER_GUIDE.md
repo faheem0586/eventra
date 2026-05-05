@@ -1,6 +1,6 @@
 # Frontend Developer Guide
 
-This guide explains how the frontend application should work with the Eventra Drupal backend.
+This guide explains how the frontend application should work with the be-event-management Drupal backend.
 
 ## 1) Backend Overview
 

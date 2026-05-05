@@ -1,4 +1,4 @@
-; Eventra recommended PHP runtime overrides (production/staging).
+; be-event-management recommended PHP runtime overrides (production/staging).
 ; Adjust values with DevOps based on traffic and server memory.
 
 assert.active = Off
